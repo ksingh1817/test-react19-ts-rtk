@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { addTask, clearAllTask, deleteTask, updateTask } from './redux-store/TodoSlice';
-import type { RootState } from './redux-store/Store';
+import { addTask, clearAllTask, deleteTask, updateTask } from './rtk/TodoSlice';
+import type { RootState } from './rtk/Store';
 import './App.css'
  
 
 function App() {
-   const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const tasks = useSelector((state: RootState) => state.task); // array of tasks
 
   const initialFormData = {
@@ -15,6 +15,7 @@ function App() {
   };
   const [formData, setFormData] = useState (initialFormData);
  
+  // change handler for form inputs
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   }
@@ -23,9 +24,9 @@ function App() {
     const finalData = { id: Number(Date.now().toString()), title: formData.title, description: formData.description };
     //console.log(finalData);
   
-    // Dispatch the addTask action with formData
-    dispatch(addTask(finalData));
-    setFormData(initialFormData)
+    
+    dispatch(addTask(finalData)); // Dispatch the addTask action with formData
+    setFormData(initialFormData); // Clear the form after submission
   }
 
 
